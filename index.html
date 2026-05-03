@@ -1,196 +1,249 @@
 <!DOCTYPE html>
+
 <html lang="ko">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="입찰계산기">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>중고차 입찰 계산기</title>
 
 <style>
-body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;background:#f4f4f4;margin:0;padding:16px}
-.card{background:white;border-radius:16px;padding:16px;margin-bottom:14px}
-h1{font-size:24px}
-label{font-weight:700;margin-top:12px;display:block}
-input,select,textarea,button{width:100%;padding:12px;margin-top:6px;border-radius:12px;border:1px solid #ccc;font-size:16px}
-button{background:#2563eb;color:white;font-weight:800;border:none}
-.preview{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.preview img{width:100%;height:110px;object-fit:cover;border-radius:10px}
-.result{white-space:pre-wrap;background:#111827;color:white;padding:14px;border-radius:14px;line-height:1.6}
-.safe{color:#22c55e}.warn{color:#facc15}.danger{color:#ef4444}
+
+body {
+
+  font-family: -apple-system, sans-serif;
+
+  background: #f4f4f4;
+
+  padding: 15px;
+
+}
+
+.card {
+
+  background: white;
+
+  padding: 15px;
+
+  border-radius: 12px;
+
+  margin-bottom: 12px;
+
+}
+
+input, select, textarea, button {
+
+  width: 100%;
+
+  padding: 10px;
+
+  margin-top: 5px;
+
+  margin-bottom: 10px;
+
+  border-radius: 10px;
+
+  border: 1px solid #ccc;
+
+}
+
+button {
+
+  background: #2563eb;
+
+  color: white;
+
+  font-weight: bold;
+
+}
+
+.preview {
+
+  display: grid;
+
+  grid-template-columns: repeat(3,1fr);
+
+  gap: 8px;
+
+}
+
+.preview img {
+
+  width: 100%;
+
+  height: 100px;
+
+  object-fit: cover;
+
+  border-radius: 10px;
+
+}
+
+.result {
+
+  background: #111827;
+
+  color: white;
+
+  padding: 12px;
+
+  border-radius: 12px;
+
+  white-space: pre-wrap;
+
+}
+
 </style>
+
 </head>
 
 <body>
 
 <div class="card">
-<h1>중고차 입찰 계산기</h1>
-<p>사진 업로드 + 입찰가 계산 + 홈화면 앱용</p>
-</div>
 
-<div class="card">
-<label>사진 업로드 여러 장</label>
-<input type="file" id="photos" accept="image/*" multiple>
+<h2>중고차 입찰 계산기</h2>
+
+<label>사진 업로드</label>
+
+<input type="file" id="photos" multiple accept="image/*">
+
 <div id="preview" class="preview"></div>
 
 <label>차량명</label>
+
 <input id="car">
 
-<label>연식</label>
-<input id="year" type="number">
+<label>주행거리</label>
 
-<label>주행거리 km</label>
 <input id="km" type="number">
 
-<label>등급</label>
-<input id="trim">
-
 <label>색상</label>
+
 <select id="color">
-<option value="0">무난색 0</option>
-<option value="10">선호색 +10</option>
-<option value="-20">약한 비선호 -20</option>
-<option value="-40">비선호 -40</option>
+
+<option value="0">무난</option>
+
+<option value="10">선호</option>
+
+<option value="-20">비선호</option>
+
 </select>
 
-<label>사고 유무</label>
-<select id="accident">
-<option value="0">무사고 0</option>
-<option value="-20">단순교환 -20</option>
-<option value="-60">수리 이력 큼 -60</option>
-<option value="-120">골격 의심 -120</option>
+<label>사고</label>
+
+<select id="acc">
+
+<option value="0">무사고</option>
+
+<option value="-20">단순</option>
+
+<option value="-60">중사고</option>
+
 </select>
 
 <label>옵션</label>
-<select id="option">
-<option value="20">좋음 +20</option>
-<option value="0">보통 0</option>
-<option value="-30">약함 -30</option>
-<option value="-60">매우 약함 -60</option>
-</select>
-</div>
 
-<div class="card">
-<label>시세 평균가 만원 선택</label>
+<select id="opt">
+
+<option value="20">좋음</option>
+
+<option value="0">보통</option>
+
+<option value="-30">나쁨</option>
+
+</select>
+
+<label>시세 평균</label>
+
 <input id="avg" type="number">
 
-<label>예상 판매가 만원 선택</label>
-<input id="sell" type="number">
+<label>내 입찰가</label>
 
-<label>내 실제 입찰가 만원 선택</label>
 <input id="bid" type="number">
 
-<label>카매니저 경쟁 강도</label>
-<select id="comp">
-<option value="0">보통 0</option>
-<option value="-20">약함 -20</option>
-<option value="10">조금 강함 +10</option>
-<option value="20">강함 +20</option>
-<option value="30">매우 강함 +30</option>
-</select>
-
-<label>카모두 재고 리스크</label>
-<select id="stock">
-<option value="0">보통 0</option>
-<option value="20">회전 빠름 +20</option>
-<option value="-30">매물 많음 -30</option>
-<option value="-60">재고 많음 -60</option>
-<option value="-100">악성 재고 -100</option>
-</select>
-
-<label>상품화비 만원</label>
-<input id="cost" type="number" value="50">
-
-<label>메모</label>
-<textarea id="memo"></textarea>
-
 <button onclick="calc()">계산하기</button>
+
 </div>
 
 <div class="card">
-<h2>결과</h2>
-<div id="result" class="result">입력 후 계산하기를 누르세요.</div>
+
+<h3>결과</h3>
+
+<div id="result" class="result">값을 입력하세요</div>
+
 </div>
 
 <script>
-const $=id=>document.getElementById(id);
-function num(id){return Number($(id).value)||0}
 
-$('photos').addEventListener('change',e=>{
-  $('preview').innerHTML='';
-  [...e.target.files].forEach(file=>{
-    const r=new FileReader();
-    r.onload=ev=>{
-      const img=document.createElement('img');
-      img.src=ev.target.result;
+const $ = id => document.getElementById(id);
+
+$('photos').addEventListener('change', e => {
+
+  $('preview').innerHTML = '';
+
+  [...e.target.files].forEach(file => {
+
+    const reader = new FileReader();
+
+    reader.onload = ev => {
+
+      const img = document.createElement('img');
+
+      img.src = ev.target.result;
+
       $('preview').appendChild(img);
+
     };
-    r.readAsDataURL(file);
+
+    reader.readAsDataURL(file);
+
   });
+
 });
 
-function kmScore(km){
-  if(!km)return 0;
-  if(km<30000)return 20;
-  if(km<70000)return 0;
-  if(km<110000)return -30;
-  if(km<150000)return -70;
-  return -120;
-}
+function calc() {
 
-function calc(){
-  let sell=num('sell');
-  const avg=num('avg');
-  if(!sell && avg) sell=Math.round(avg*0.97);
+  const avg = Number($('avg').value);
 
-  const bid=num('bid');
-  const cost=num('cost')||50;
-  const targetMargin=120;
-  const minMargin=80;
+  const bid = Number($('bid').value);
 
-  const adj=
-    num('color')+
-    num('accident')+
-    num('option')+
-    num('comp')+
-    num('stock')+
-    kmScore(num('km'));
+  const adj =
 
-  let out='';
-  out+='차량: '+($('car').value||'-')+'\\n';
-  out+='연식/주행거리/등급: '+($('year').value||'-')+' / '+($('km').value||'-')+'km / '+($('trim').value||'-')+'\\n\\n';
-  out+='총 감가·가산: '+adj+'만원\\n';
-  out+='상품화비: '+cost+'만원\\n\\n';
+    Number($('color').value) +
 
-  if(!sell){
-    out+='가격 정보 없음 → 감가 포인트만 참고';
-    $('result').textContent=out;
-    return;
+    Number($('acc').value) +
+
+    Number($('opt').value);
+
+  let sell = avg * 0.97;
+
+  let rec = sell - 120 - 50 + adj;
+
+  let max = sell - 80 - 50 + adj;
+
+  let txt = "";
+
+  txt += "권장 입찰가: " + Math.round(rec) + "만원\n";
+
+  txt += "최대 입찰가: " + Math.round(max) + "만원\n";
+
+  if (bid) {
+
+    let profit = sell - bid - 50 + adj;
+
+    txt += "\n예상 마진: " + Math.round(profit) + "만원\n";
+
   }
 
-  const rec=sell-targetMargin-cost+adj;
-  const max=sell-minMargin-cost+adj;
+  $('result').innerText = txt;
 
-  out+='권장 입찰가: '+Math.round(rec)+'만원\\n';
-  out+='최대 입찰가: '+Math.round(max)+'만원\\n';
-  out+='위험 구간: '+Math.round(max+1)+'만원 이상\\n\\n';
-
-  if(bid){
-    const profit=sell-bid-cost+adj;
-    out+='내 입찰가: '+bid+'만원\\n';
-    out+='예상 마진: '+Math.round(profit)+'만원\\n';
-
-    if(bid<=rec) out+='판정: 안전권';
-    else if(bid<=max) out+='판정: 주의권';
-    else out+='판정: 위험권';
-  }else{
-    out+='실제 입찰가 미입력 → 마진 판정 생략';
-  }
-
-  $('result').textContent=out;
 }
+
 </script>
 
 </body>
+
 </html>
